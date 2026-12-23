@@ -4,7 +4,14 @@ import 'package:geocoding/geocoding.dart';
 import 'i_location_services/i_country_code_service.dart';
 
 class CountryCodeServiceImpl extends ICountryCodeService {
-  final Geocoding _geocoding = Geocoding();
+  Geocoding? _geocoding;
+
+  Geocoding? _getGeocoding() {
+    if (GeocodingPlatformFactory.instance == null) {
+      return null;
+    }
+    return _geocoding ??= Geocoding();
+  }
 
   @override
   Future<String?> getCountryCode({
@@ -12,7 +19,15 @@ class CountryCodeServiceImpl extends ICountryCodeService {
     required double lon,
   }) async {
     try {
-      return (await _geocoding.placemarkFromCoordinates(lat, lon))
+      final Geocoding? geocoding = _getGeocoding();
+      if (geocoding == null) {
+        debugPrint(
+          'CountryCodeServiceImpl | getCountryCode | Geocoding is not supported on this platform',
+        );
+        return null;
+      }
+
+      return (await geocoding.placemarkFromCoordinates(lat, lon))
           .first
           .isoCountryCode;
     } catch (e) {

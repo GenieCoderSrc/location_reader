@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.0.10
+
+### Dec 24, 2026
+
+### 🐛 Fixed
+
+- Lazily initialized `Geocoding` in `CityNameServiceImpl`, `AddressServiceImpl`, and `CountryCodeServiceImpl` and guarded against missing `GeocodingPlatformFactory.instance` so they do not crash on web/desktop or unsupported platforms during DI creation.
+
 ## 0.0.9
 
 ### Sep 30, 2026
