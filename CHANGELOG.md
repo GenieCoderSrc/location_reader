@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.0.11
+
+### Dec 26, 2026
+
+### ✨ Updated
+
+- Updated `exception_type` to `^0.1.0`.
+- Updated `i_tdd` to `^0.0.6`.
+
 ## 0.0.10
 
 ### Dec 24, 2026
