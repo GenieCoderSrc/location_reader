@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.0.14
+
+### Jan 1, 2027
+
+### ✨ Updated
+
+- Updated `firestore_db_impl` to `^0.0.11`.
+
 ## 0.0.13
 
 ### Dec 27, 2026
